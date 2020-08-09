@@ -96,9 +96,9 @@ component("libshaderc") {
 
   deps = [
     ":shaderc_util_sources",
+    "${glslang_dir}:glslang_sources",
     "${spirv_tools_dir}:spvtools",
     "${spirv_tools_dir}:spvtools_val",
-    "${glslang_dir}:glslang_sources",
   ]
 
   if (build_with_chromium) {
@@ -131,7 +131,7 @@ config("spirv_cross_internal") {
 source_set("spirv_cross") {
   public_configs = [ ":spirv_cross_public" ]
   configs += [ ":spirv_cross_internal" ]
-  
+
   sources = [
     "${spirv_cross_dir}/GLSL.std.450.h",
     "${spirv_cross_dir}/spirv.hpp",
@@ -155,6 +155,7 @@ source_set("spirv_cross") {
     "${spirv_cross_dir}/spirv_reflect.cpp",
     "${spirv_cross_dir}/spirv_reflect.hpp",
   ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 config("shaderc_spvc_public") {
@@ -162,16 +163,17 @@ config("shaderc_spvc_public") {
     "libshaderc/include",
     "libshaderc_spvc/include",
     "${spirv_headers_dir}/include",
+
     # Accessing a private spirv-tools headers.
     "${spirv_tools_dir}",
   ]
 
   if (build_with_chromium) {
-    include_dirs += [ "${target_gen_dir}/../../SPIRV-Tools/src", ]
+    include_dirs += [ "${target_gen_dir}/../../SPIRV-Tools/src" ]
   } else {
-    include_dirs += [ "${target_gen_dir}/../SPIRV-Tools", ]
+    include_dirs += [ "${target_gen_dir}/../SPIRV-Tools" ]
   }
-  
+
   if (is_component_build) {
     defines = [ "SHADERC_SHAREDLIB" ]
   }
@@ -182,23 +184,21 @@ component("libshaderc_spvc") {
 }
 
 source_set("libshaderc_spvc_sources") {
-  public_configs = [
-    ":shaderc_spvc_public",
-  ]
+  public_configs = [ ":shaderc_spvc_public" ]
 
   defines = [
     "SHADERC_IMPLEMENTATION",
-    "SPIRV_CROSS_EXCEPTIONS_TO_ASSERTIONS"
+    "SPIRV_CROSS_EXCEPTIONS_TO_ASSERTIONS",
   ]
 
   if (use_direct_logging) {
-    defines += [ "SHADERC_SPVC_ENABLE_DIRECT_LOGGING", ]
+    defines += [ "SHADERC_SPVC_ENABLE_DIRECT_LOGGING" ]
   }
 
   if (!use_context_logging) {
-    defines += [ "SHADERC_SPVC_DISABLE_CONTEXT_LOGGING", ]
+    defines += [ "SHADERC_SPVC_DISABLE_CONTEXT_LOGGING" ]
   }
-  
+
   sources = [
     "libshaderc/include/shaderc/env.h",
     "libshaderc/include/shaderc/status.h",
