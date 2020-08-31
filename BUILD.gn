@@ -118,6 +118,7 @@ config("spirv_cross_public") {
 config("spirv_cross_internal") {
   if (!is_msvc) {
     cflags_cc = [
+      "-Wno-conversion",
       "-Wno-implicit-fallthrough",
       "-Wno-return-type",
       "-Wno-sign-compare",
