@@ -116,6 +116,7 @@ config("spirv_cross_public") {
 }
 
 config("spirv_cross_internal") {
+  cflags = [ "-Wno-conversion" ]
   if (!is_msvc) {
     cflags_cc = [
       "-Wno-implicit-fallthrough",
