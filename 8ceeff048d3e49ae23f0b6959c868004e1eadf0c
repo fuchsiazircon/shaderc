@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c934a1ca_d1ef974a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-02T18:44:43Z",
+      "side": 1,
+      "message": "At origin/master for this repo, BUILD.gn was deleted. In fact there is not a single BUILD.gn file anywhere. Please help me understand -\n1. Is this intentional? Are we intentionally not tracking remote head?\n2. How can I fix this?\nThanks.",
+      "revId": "8ceeff048d3e49ae23f0b6959c868004e1eadf0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
