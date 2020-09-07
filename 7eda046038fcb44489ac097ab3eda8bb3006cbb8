@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "441de9ca_917fdb11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-07T04:50:28Z",
+      "side": 1,
+      "message": "+cfontas any ideas how to proceed please?\nThanks!",
+      "revId": "7eda046038fcb44489ac097ab3eda8bb3006cbb8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
