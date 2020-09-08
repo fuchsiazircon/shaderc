@@ -52,6 +52,24 @@
       "revId": "8ceeff048d3e49ae23f0b6959c868004e1eadf0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef5da51_e0a117cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-09-08T16:26:05Z",
+      "side": 1,
+      "message": "Yes, we select a revision for this repo based on \"known good\" manifests in other Vulkan ecosystem repos.\n\nTo land this I think we\u0027ll have to set a branch to the current desired revision then land your fix on that branch.\n\nRe: BUILD.gn deletion, I see it\u0027s restored at tip of upstream/main:\n\nhttps://fuchsia.googlesource.com/third_party/shaderc/+/refs/heads/upstream/main",
+      "parentUuid": "0d718ecb_c54f0fa3",
+      "revId": "8ceeff048d3e49ae23f0b6959c868004e1eadf0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
