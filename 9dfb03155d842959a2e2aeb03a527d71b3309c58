@@ -16,6 +16,23 @@
       "message": "shaderc also needs to be merged to preserve the changes for OWNERS and README.fuchsia files.\n\nI have also proposed changes to the \"Updating Vulkan Ecosystem Repos\" to reflect the change, please take a look.",
       "revId": "9dfb03155d842959a2e2aeb03a527d71b3309c58",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d79f3c2_f1f723c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-06-11T15:09:16Z",
+      "side": 1,
+      "message": "Hi Yilong, cstout@, jbauman@ and rosasco@ should be added to the OWNERS file given our maintenance of the ecosystem.",
+      "revId": "9dfb03155d842959a2e2aeb03a527d71b3309c58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
