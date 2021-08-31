@@ -22,6 +22,10 @@ config("shaderc_util_public") {
   include_dirs = [ "libshaderc_util/include" ]
 }
 
+config("Wno-deprecated-copy") {
+  cflags = [ "-Wno-deprecated-copy" ]
+}
+
 source_set("shaderc_util_sources") {
   sources = [
     "libshaderc_util/include/libshaderc_util/counting_includer.h",
@@ -56,6 +60,8 @@ source_set("shaderc_util_sources") {
     "${spirv_tools_dir}:spvtools",
   ]
 
+  configs += [ ":Wno-deprecated-copy" ]
+
   if (build_with_chromium) {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
@@ -89,9 +95,9 @@ component("libshaderc") {
 
   deps = [
     ":shaderc_util_sources",
+    "${glslang_dir}:glslang_sources",
     "${spirv_tools_dir}:spvtools",
     "${spirv_tools_dir}:spvtools_val",
-    "${glslang_dir}:glslang_sources",
   ]
 
   if (build_with_chromium) {
