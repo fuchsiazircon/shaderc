@@ -22,8 +22,11 @@ config("shaderc_util_public") {
   include_dirs = [ "libshaderc_util/include" ]
 }
 
-config("Wno-deprecated-copy") {
-  cflags = [ "-Wno-deprecated-copy" ]
+config("suppress_warnings") {
+  cflags = [
+    "-Wno-deprecated-copy",
+    "-Wno-extra-semi",
+  ]
 }
 
 source_set("shaderc_util_sources") {
@@ -60,7 +63,7 @@ source_set("shaderc_util_sources") {
     "${spirv_tools_dir}:spvtools",
   ]
 
-  configs += [ ":Wno-deprecated-copy" ]
+  configs += [ ":suppress_warnings" ]
 
   if (build_with_chromium) {
     configs -= [ "//build/config/compiler:chromium_code" ]
