@@ -332,7 +332,7 @@ inline std::ostream& operator<<(std::ostream& os, const string_piece& piece) {
 }
 
 inline bool operator==(const char* first, const string_piece second) {
-  return second == first;
+  return string_piece(first) == second;
 }
 
 inline bool operator!=(const char* first, const string_piece second) {
