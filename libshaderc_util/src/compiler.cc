@@ -72,7 +72,8 @@ std::pair<int, string_piece> DecodeLineDirective(string_piece directive) {
 // only valid combinations are used.
 EShMessages GetMessageRules(shaderc_util::Compiler::TargetEnv env,
                             shaderc_util::Compiler::SourceLanguage lang,
-                            bool hlsl_offsets, bool debug_info) {
+                            bool hlsl_offsets, bool hlsl_16bit_types,
+                            bool debug_info) {
   using shaderc_util::Compiler;
   EShMessages result = EShMsgCascadingErrors;
   if (lang == Compiler::SourceLanguage::HLSL) {
@@ -93,6 +94,9 @@ EShMessages GetMessageRules(shaderc_util::Compiler::TargetEnv env,
   }
   if (hlsl_offsets) {
     result = static_cast<EShMessages>(result | EShMsgHlslOffsets);
+  }
+  if (hlsl_16bit_types) {
+    result = static_cast<EShMessages>(result | EShMsgHlslEnable16BitTypes);
   }
   if (debug_info) {
     result = static_cast<EShMessages>(result | EShMsgDebugInfo);
@@ -294,7 +298,7 @@ std::tuple<bool, std::vector<uint32_t>, size_t> Compiler::Compile(
 
   const EShMessages rules =
       GetMessageRules(target_env_, source_language_, hlsl_offsets_,
-                      generate_debug_info_);
+                      hlsl_16bit_types_enabled_, generate_debug_info_);
 
   bool success = shader.parse(&limits_, default_version_, default_profile_,
                               force_version_profile_, kNotForwardCompatible,
@@ -444,6 +448,10 @@ void Compiler::EnableHlslFunctionality1(bool enable) {
   hlsl_functionality1_enabled_ = enable;
 }
 
+void Compiler::EnableHlsl16BitTypes(bool enable) {
+  hlsl_16bit_types_enabled_ = enable;
+}
+
 void Compiler::EnableInvertY(bool enable) { invert_y_enabled_ = enable; }
 
 void Compiler::SetNanClamp(bool enable) { nan_clamp_ = enable; }
@@ -481,7 +489,7 @@ std::tuple<bool, std::string, std::string> Compiler::PreprocessShader(
   const auto rules = static_cast<EShMessages>(
       EShMsgOnlyPreprocessor |
       GetMessageRules(target_env_, source_language_, hlsl_offsets_,
-                      false));
+                      hlsl_16bit_types_enabled_, false));
 
   std::string preprocessed_shader;
   const bool success = shader.preprocess(
@@ -720,6 +728,9 @@ GlslangClientInfo GetGlslangClientInfo(
       } else if (env_version == Compiler::TargetEnvVersion::Vulkan_1_2) {
         result.client_version = glslang::EShTargetVulkan_1_2;
         result.target_language_version = glslang::EShTargetSpv_1_5;
+      } else if (env_version == Compiler::TargetEnvVersion::Vulkan_1_3) {
+        result.client_version = glslang::EShTargetVulkan_1_3;
+        result.target_language_version = glslang::EShTargetSpv_1_6;
       } else {
         errs << "error:" << error_tag << ": Invalid target client version "
              << static_cast<uint32_t>(env_version) << " for Vulkan environment "
@@ -765,6 +776,9 @@ GlslangClientInfo GetGlslangClientInfo(
         break;
       case Compiler::SpirvVersion::v1_5:
         result.target_language_version = glslang::EShTargetSpv_1_5;
+        break;
+      case Compiler::SpirvVersion::v1_6:
+        result.target_language_version = glslang::EShTargetSpv_1_6;
         break;
       default:
         errs << "error:" << error_tag << ": Unknown SPIR-V version " << std::hex
