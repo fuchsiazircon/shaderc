@@ -332,7 +332,11 @@ inline std::ostream& operator<<(std::ostream& os, const string_piece& piece) {
 }
 
 inline bool operator==(const char* first, const string_piece second) {
+<<<<<<< HEAD   (3d5e4d [fuchsia] update owners file)
   return string_piece(first) == second;
+=======
+  return second == string_piece(first);
+>>>>>>> BRANCH (3882b1 Shaderc v2303.7 release)
 }
 
 inline bool operator!=(const char* first, const string_piece second) {
