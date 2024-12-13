@@ -1,7 +1,16 @@
 Name: shaderc
+License: Apache 2.0
 License File: LICENSE
-Upstream git: https://github.com/google/shaderc
+
+License File: third_party/LICENSE.spirv-tools
+ -> License File Format: Single License
+ -> License Classifications: Apache-2.0, Copyright
+
+License File: third_party/LICENSE.glslang
+ -> License File Format: Single License
+ -> License Classifications: BSD-3-Clause, Copyright, GPL-3.0, MIT
+
+Upstream Git: https://github.com/google/shaderc
 Description:
 
 A collection of tools, libraries and tests for shader compilation.
-
